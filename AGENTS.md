@@ -45,4 +45,4 @@ Use folders flexibly; one topic per evergreen concept note. Literature notes and
 
 ## Writing standards
 
-Preferred YAML fields: `title`, `description`, `tags`, `date`, and `draft`. Use ISO 8601 dates where known; do not invent dates. Use `draft: true` for uncertain or incomplete material that is not ready for editorial publication. Actual publication filtering depends on Quartz configuration.
+Preferred YAML fields: `title`, `description`, `tags`, `date`, and `draft`. Use ISO 8601 dates where known; do not invent dates. Always set `draft: false` in note and template YAML frontmatter. Never use `draft: true`, including for preliminary or incomplete research notes. Clearly label uncertainty and editorial review requirements in the note body, and leave merging and publication to the repository owner. Do not commit publication-sensitive material to this public repository.
