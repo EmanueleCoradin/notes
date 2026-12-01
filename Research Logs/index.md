@@ -12,3 +12,4 @@ A log should capture what was done and observed at a specific time. Durable insi
 ## Entries
 
 - [[Research Logs/2026-11-25 Reduced-sample Z+jet reproduction|2026-11-25 — Reduced-sample Z+jet reproduction]]
+- [[Research Logs/2026-12-01 Dielectron MC foresting|2026-12-01 — Dielectron MC foresting]]
