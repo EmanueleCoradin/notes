@@ -4,7 +4,7 @@ description: "A short summary of the subject."
 tags:
   - concept
 date: 2026-10-18
-draft: true
+draft: false
 ---
 
 # Concept title
