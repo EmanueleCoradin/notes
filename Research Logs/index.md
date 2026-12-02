@@ -11,4 +11,5 @@ A log should capture what was done and observed at a specific time. Durable insi
 
 ## Entries
 
+- [[Research Logs/2026-12-02 DY forest storage comparison|2026-12-02 — DY forest storage comparison]]
 - [[Research Logs/2026-11-25 Reduced-sample Z+jet reproduction|2026-11-25 — Reduced-sample Z+jet reproduction]]
