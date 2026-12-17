@@ -4,7 +4,7 @@ description: "Question, method, and outcome in one sentence."
 tags:
   - research-log
 date: 2026-10-18
-draft: true
+draft: false
 ---
 
 # Investigation title

@@ -3,7 +3,7 @@ title: "Paper title"
 description: "One-sentence description of the paper's contribution."
 tags:
   - literature
-draft: true
+draft: false
 ---
 
 # Paper title
