@@ -12,6 +12,7 @@ Notes on software, performance, and technical work. Use links to connect impleme
 
 - [[Computing/CMSSW|CMSSW]]
 - [[Computing/CMS MiniAOD|CMS MiniAOD]]
+- [[Computing/CMS Luminosity with brilcalc|CMS Luminosity with brilcalc]]
 - [[Computing/HiForest Setup|HiForest Setup]]
 - [[Computing/HiForest Output Format|HiForest Output Format]]
 - [[Computing/Trieste Z+jet Analysis Workflow|Trieste Z+jet Analysis Workflow]]
