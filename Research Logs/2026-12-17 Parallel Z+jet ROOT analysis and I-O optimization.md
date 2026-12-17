@@ -17,6 +17,9 @@ draft: false
 > [!WARNING] AI-generated content — review pending
 > This log consolidates the terminal measurements and source-code investigation from 16–17 December 2026. The author should review it before publication. The consolidated commands are based on the observed workflow, not an independently rerun reproduction.
 
+> [!NOTE] Current production recipe (2026-12-17)
+> The measurements and commands below are retained as historical benchmarks. For the current 32-worker/32-shard automated Data/DY workflow, MassSelection weight derivation, default manifests and stack production, use [[PhD/Projects/PbPb23 Z+jet Production Workflow|PbPb23 Z+jet Production Workflow]]. The newer `validateForest.C` is the structural and basket-readability check for corrected-electron PbPb23 inputs; equal tree counts alone do not establish event alignment.
+
 ## Research question and decision
 
 How can the PbPb 2023 Z+jet dielectron analysis be made faster without changing its selections, relaxing the input validation, or duplicating the several-terabyte signal MC HiForest campaign?
@@ -179,9 +182,9 @@ python3 run_parallel_Zll.py \
 
 Check output equality using the regression criteria above (object schema and axes, every content/error including flow bins, entries, metadata and selection text). Verify intended sample-name differences rather than treating them as physics differences. For weighted regressions use identical fixed weight files and analyzer settings for both executions. The finalizer's checks do not replace a serial-versus-parallel regression.
 
-### Full production command: centrality-dependent rho/vz weights
+### Historical full-DY benchmark: PtSelection rho/vz weights
 
-The following configuration was actually executed successfully with 24 independent ROOT processes. The relative filenames refer to the author's locally prepared input manifest and masked weight files, with no confidential contents included here. The two reweighting files correspond to the 0–30% and 30–80% classes at Z pT selection; the analyzer applies unity event correction in 80–100% and the same exclusive-class event weights in 0–100%. The original trigger, corrected-electron and jet-matching settings are retained.
+The following earlier configuration was actually executed successfully with 24 independent ROOT processes. It is not the MassSelection production default. The relative filenames refer to the author's locally prepared input manifest and masked weight files, with no confidential contents included here. The two reweighting files correspond to the 0–30% and 30–80% classes at Z pT selection; the analyzer applies unity event correction in 80–100% and the same exclusive-class event weights in 0–100%. The original trigger, corrected-electron and jet-matching settings are retained.
 
 ```bash
 LIST=samples/DY_full_basket_validated.txt

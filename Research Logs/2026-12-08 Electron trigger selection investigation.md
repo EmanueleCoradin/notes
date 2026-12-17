@@ -54,18 +54,22 @@ The investigation identified trigger-specific effective luminosity as an importa
 
 A technical issue was observed when merging trees with heterogeneous trigger branch schemas: ROOT reported missing top-level branches during TTree::CopyEntries, and entry-count validation revealed an incomplete merged trigger tree. Processing the original forests separately and validating event identifiers bypassed the merge issue. This is a technical validation, not a measurement of absolute trigger efficiency.
 
+### Technical follow-up — 2026-12-17
+
+The later local data preparation resolved the immediate heterogeneous-schema merging problem by grouping files with identical HLT branch schemas and merging each group separately. Matching tree entry counts were reported for the resulting schema-specific files. This is a structural check, not an independent event-identifier alignment or completeness validation. For the current input-list and validation procedure, see [[PhD/Projects/PbPb23 Z+jet Production Workflow|PbPb23 Z+jet Production Workflow]]. The trigger efficiency and luminosity questions below remain distinct from that technical solution.
+
 ## Interpretation and limitations
 
 A conditional overlap measures \(P(B\mid A,\mathrm{offline\ selection})\), not \(P(B\mid\mathrm{offline\ selection})\). The reference trigger can bias the denominator, and prescales or common L1 seeds can correlate decisions. The effective luminosity ratio alone is not a prediction of the final yield unless efficiency and acceptance differences are controlled.
 
 The reason for different prescales must be determined from the actual L1/HLT configuration; a shared prescaled L1 seed is a hypothesis, not a verified conclusion.
 
-## Next steps
+## Next steps and open questions
 
 - [ ] Inspect L1 and HLT prescales and menu changes; confirm final luminosity normalization and dataset coverage.
 - [ ] Study conditional overlap against electron transverse momentum, pseudorapidity, centrality and boson transverse momentum.
 - [ ] Check available heavy-ion electron trigger efficiencies and scale factors, or design an independent reference/tag-and-probe measurement.
-- [ ] Stabilize the trigger tree schema or normalize branches before merging; retain event-alignment checks.
+- [ ] Independently verify event alignment and dataset coverage for the schema-specific merges; consider a uniform schema if a single merged file is needed.
 - [ ] Validate an alternative trigger with a small production before processing the full dataset.
 - [ ] Retain the original double-electron sample for cross-checks, accounting for shared events.
 

@@ -21,7 +21,7 @@ draft: false
 
 How should the 2023 PbPb MC forests be produced for the dielectron extension of the Z+jet analysis, while retaining the ability to study the effect of electron energy corrections on the reconstructed Z and the lepton selection?
 
-The immediate goal is a pilot production covering approximately 10% of the nominal signal and selected background samples, followed by a first data/MC comparison of the dielectron invariant mass. The reference dimuon analysis remains unchanged.
+At the time of this log, the immediate goal was a pilot production covering approximately 10% of the nominal signal and selected background samples, followed by a first data/MC comparison of the dielectron invariant mass. The reference dimuon analysis remains unchanged.
 
 ## Context and hypothesis
 
@@ -95,7 +95,10 @@ The available branches were inspected in the constructor of `ggHiNtuplizer.cc` a
 
 Among the omitted electron quantities are additional track and impact-parameter errors, shower-shape variables, H/E, inverse E/p and track–cluster matching variables. They may be useful for diagnosing calibration or identification changes. The final whitelist was not expanded to include them. Some heavy-ion MVA input quantities are computed inside the producer rather than saved directly. Revisit this decision before full production if the pilot exposes a need for more detailed diagnostics.
 
-### CRAB settings
+### Historical pilot CRAB settings
+
+> [!NOTE] Superseded operational recipe (2026-12-17)
+> The settings and commands below describe the pinned pilot configuration only. The full MC campaign now uses the generalized sequential driver; for new submissions or resuming existing partitions, see [[PhD/Projects/PbPb23 Z+jet Production Workflow|PbPb23 Z+jet Production Workflow]]. Do not apply these historical submission commands to the latest development branch.
 
 The pilot uses the same foresting PSet for all three MC samples. File-based splitting with one input file per job is used. Set `totalUnits` explicitly to the requested file count rather than -1, which would process all files. The thread count in the PSet must match the requested CRAB cores.
 
@@ -128,7 +131,7 @@ The two background summaries were obtained during today's session; the DY file c
 
 The exact input dataset names and request names are in the pinned CRAB scripts. The sample fraction is defined in terms of files, not events; the selected files need not be a random or representative subset.
 
-From the development environment, the submission commands are:
+From the development environment at the pinned pilot revision, the submission commands were:
 
 ~~~bash
 cd "$CMSSW_BASE/src/HeavyIonsAnalysis/Configuration/test/crabJobs_zjet"
@@ -158,7 +161,7 @@ The pilot design allows controlled comparisons of corrected and uncorrected elec
 
 The committed configurations were checked statically, not executed remotely during the review. No quantitative comparison of ID or isolation efficiencies, event sizes, runtime, stage-out throughput or final physics yields is available yet. Do not normalize reduced MC using the full generated event count as though all events had been processed: track the sum of generator weights for the processed sample and apply consistent sample cross sections and selection definitions. Verify generator-level flavor definitions before combining inclusive DY with a dedicated DY to tau-tau background.
 
-## Next steps
+## Next steps at the time of this log
 
 - [ ] Verify CRAB task status and inspect the first successfully completed outputs for both electron trees, event alignment, branch contents, resource use and compressed size.
 - [ ] Confirm the electron energy-calibration, identification and isolation prescriptions with the relevant heavy-ion electron documentation; investigate the separate uncertainty-propagation issue.
