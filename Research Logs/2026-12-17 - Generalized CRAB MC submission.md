@@ -16,16 +16,18 @@ From `HeavyIonsAnalysis/Configuration/test/crabJobs_zjet/` in the configured CMS
 ```bash
 source /cvmfs/cms.cern.ch/common/crab-setup.sh
 
+mkdir -p logs tasks
+
 nohup python3 -u submit_mc_sequential.py \
     --sample singleT \
     --first-part 1 \
     --transfer-tail-percent 10 \
-    > submit_mc_singlet_full.log 2>&1 < /dev/null &
+    > logs/submit_mc_singlet_full.log 2>&1 < /dev/null &
 ```
 
 This example resumes the single-top campaign from partition 001 (zero-based, inclusive), leaving partition 000 outside the requested range. Existing task directories are monitored rather than resubmitted. The next partition may be released when at most 10% of jobs remain running or transferring, subject to the scheduler checks; older tails may drain concurrently. Failed jobs are retried after the initial pass.
 
-`nohup` and the background operator allow the driver to continue after shell disconnection; unbuffered Python output is redirected to the log, which is overwritten on launch. Use `tail -f submit_mc_singlet_full.log` to monitor it.
+`nohup` and the background operator allow the driver to continue after shell disconnection; unbuffered Python output is redirected to the log, which is overwritten on launch. Use `tail -f logs/submit_mc_singlet_full.log` to monitor it.
 
 ## Campaign compatibility
 
@@ -40,3 +42,18 @@ Use `--prepare-only` to inspect the partition manifest without submitting jobs. 
 - [Test mocking correction](https://github.com/EmanueleCoradin/cmssw/commit/61e0bd5291165967599979c080af1e26f262cbfd).
 
 The initial offline run passed 17 of 18 tests; the remaining test exposed a CRAB mocking issue. A test-only correction was committed; the subsequent test result and live execution of the example command have not yet been established.
+
+## Local directory layout
+
+The proposed [CMSSW task-layout change](https://github.com/EmanueleCoradin/cmssw/pull/15) places new CRAB projects under `tasks/` and keeps submission logs under `logs/`. The command above assumes that change has been merged and pulled. The drivers recognize existing top-level projects during migration and reject duplicate project names in both locations. Manifests and locks remain unchanged.
+
+After stopping local submission drivers and validating the updated offline tests, create the directories and move existing local projects and logs without overwriting destinations:
+
+```bash
+mkdir -p tasks logs
+mv -n -- crab_PbPb23_*/ tasks/
+mv -n -- *.log logs/
+crab status -d tasks/crab_PbPb23_MC_singleT_v2_full_part001
+```
+
+Check for leftover directories or filename collisions and verify CRAB status before restarting. Moving local projects does not move EOS outputs. The relocation and live status check have not yet been validated.
