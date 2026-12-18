@@ -106,7 +106,33 @@ The [workflow script](https://github.com/EmanueleCoradin/cmssw/blob/34236676d660
 
 Outputs, manifest snapshots/checksums, stage logs and shard artifacts are retained in a unique directory under `production_runs/`. Check the final completion message and inspect stage logs and ROOT outputs; a process exit alone is not a physics validation. Use `EXPORT_PDF=1` if PDFs are needed. Do not overwrite or mix outputs across runs.
 
-## 4. Before interpreting the comparisons
+## 4. Normalization inputs and generator cross sections
+
+As of 2026-12-18, [the normalization registry](https://github.com/EmanueleCoradin/cmssw/blob/6a5fe50a5742f99be658ea1a0924fafe2f82c9ff/HeavyIonsAnalysis/Configuration/test/analyze/normalization.tsv) is the common source of the dielectron workflow defaults and the Zll named stack profiles. The table stores luminosities in pb^-1, per-sample NN cross sections in pb, statistical uncertainties where available, and provenance/status. A `reference_only` entry (e.g. values inherited from the pinned Trieste reference) or a `pending` entry is not an adopted cross section and is rejected by the registry lookups. The legacy Prime012 luminosities remain explicitly estimated; the full v10 electron recorded luminosity is 0.001648488076 pb^-1, subject to checking the actual analyzed certified coverage. Inclusive A² = 43264 is a scaling assumption, not a centrality-dependent correction.
+
+The [workflow](https://github.com/EmanueleCoradin/cmssw/blob/6a5fe50a5742f99be658ea1a0924fafe2f82c9ff/HeavyIonsAnalysis/Configuration/test/analyze/run_PbPb23_Zee.sh) still accepts explicit `LUMI_PB`, `XSEC_PB` and `NUCLEAR_SCALING` overrides. It snapshots and hashes the registry alongside the data and MC manifests, and records the effective inputs in `run.txt`. Explicit-argument stack invocations continue to accept numeric inputs; the older dimuon analyzer and its reference sample table are unchanged.
+
+### Full DY generator cross-section verification (2026-12-18)
+
+Dataset: `/DYto2L-2Jets_MLL-50_TuneCP5_5p36TeV_amcatnloFXFX-pythia8/HINPbPbSpring23MiniAOD-132X_mcRun3_2023_realistic_HI_v9-v3/MINIAODSIM`.
+
+The reported `GenXSecAnalyzer` run on the original MiniAODSIM dataset in CMSSW_13_2_13 processed 29,444,782 events; the user-provided summary gave:
+
+| Quantity | Result |
+| --- | ---: |
+| Before matching | 3270 ± 1.710 pb |
+| After matching and filter | 1999 ± 1.122 pb |
+| Filter efficiency | 1.000 |
+| Negative event-weight fraction | 0.1335 |
+| Wall time | 8891.26 s |
+
+The final cross section is adopted as the nominal generator normalization. Its quoted uncertainty is statistical, not a theoretical cross-section uncertainty. The earlier 20-file estimate (2000 ± 4.160 pb) is consistent. The origin of the pinned Trieste value 2040 pb has not been verified. This is a generator metadata calculation, not a validation of data/MC agreement.
+
+To reproduce, query the full dataset with DAS, retain the sorted manifest, and use the standard [GenXSecAnalyzer configuration](https://github.com/cms-sw/genproductions/blob/master/Utilities/calculateXSectionAndFilterEfficiency/genXsec_cfg.py), with all manifest entries as the PoolSource fileNames list (read from the file inside the Python configuration, rather than passing thousands of paths as one command-line argument), maxEvents=-1, and skipBadFiles=False. Retain the manifest and full output log. Use original MiniAODSIM inputs, not HiForest outputs. The independent computation has not been rerun in this documentation review.
+
+The stack reads the inclusive generator-weight denominator from each analyzed MC sample's metadata. A change to the cross section or luminosity requires only restacking existing analysis outputs, not rerunning event analysis or deriving the rho/vz weights again. Do not mix the normalization of different physical samples before applying their individual scale factors. For diboson and other backgrounds, determine the per-dataset cross sections before adopting their entries in the registry.
+
+## 5. Before interpreting the comparisons
 
 - Check the selected trigger, input coverage, generator-weight sums, metadata, negative weights and normalization inputs.
 - Inspect weight support and closure; validate mass-stage and later-stage distributions separately. The current correction is preliminary, not a substitute for electron efficiency/trigger scale factors or a background treatment.
